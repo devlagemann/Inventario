@@ -23,7 +23,7 @@ public class Alocacao {
 
     private String observacao;
 
-    @OneToMany(mappedBy = "alocacao", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "alocacao", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<ItemAlocacao> itens = new ArrayList<>();
 
     public Alocacao() {

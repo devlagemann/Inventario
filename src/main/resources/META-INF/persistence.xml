@@ -7,6 +7,15 @@
     <persistence-unit name="inventarioPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
+        <class>ifrs.geovana.com.inventario.model.Empresa</class>
+        <class>ifrs.geovana.com.inventario.model.Setor</class>
+        <class>ifrs.geovana.com.inventario.model.Cargo</class>
+        <class>ifrs.geovana.com.inventario.model.Funcionario</class>
+        <class>ifrs.geovana.com.inventario.model.Equipamento</class>
+        <class>ifrs.geovana.com.inventario.model.Alocacao</class>
+        <class>ifrs.geovana.com.inventario.model.ItemAlocacao</class>
+
+
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:inventario.db?foreign_keys=on"/>

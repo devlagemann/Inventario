@@ -36,14 +36,30 @@ public abstract class GenericRepository<T> {
         try {
             tx.begin();
             T entidade = em.find(classe, id);
-            if (entidade != null) em.remove(entidade);
+            if (entidade != null) {
+                validarExclusao(em, entidade);
+                em.remove(entidade);
+            }
             tx.commit();
+        } catch (IllegalStateException e) {
+            if (tx.isActive()) tx.rollback();
+            throw e; // mensagem de regra de negócio, mostrada como está
         } catch (RuntimeException e) {
             if (tx.isActive()) tx.rollback();
-            throw new RuntimeException("Não foi possível excluir. O registro pode estar em uso.", e);
+            throw new RuntimeException("Não foi possível excluir o registro.", e);
         } finally {
             em.close();
         }
+    }
+
+    /** Cada repositório sobrescreve para impedir a exclusão de registros vinculados. */
+    protected void validarExclusao(EntityManager em, T entidade) {
+    }
+
+    protected long contar(EntityManager em, String jpql, Object parametro) {
+        return em.createQuery(jpql, Long.class)
+                .setParameter("p", parametro)
+                .getSingleResult();
     }
 
     public T buscarPorId(Long id) {

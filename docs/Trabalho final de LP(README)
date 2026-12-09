@@ -1,0 +1,128 @@
+# Inventário de Equipamentos Híbridos
+
+Aplicação desktop em JavaFX para controlar os equipamentos que cada funcionário usa na empresa e em casa (home office).
+
+## Integrante
+
+- Geovana Lagemann Côcco — trabalho individual
+
+## Descrição do problema
+
+Em empresas com trabalho híbrido, cada funcionário precisa de equipamentos em dois lugares: no escritório (notebook, monitor, teclado, fone, mesa) e em casa (por exemplo: monitor, teclado e fone). Controlar isso em planilhas gera inconsistências: não se sabe com quem está cada patrimônio, o que está disponível em estoque e quais funcionários têm o kit de casa incompleto.
+
+## Objetivo da aplicação
+
+Cadastrar a estrutura da empresa (empresas, setores, cargos, funcionários) e o inventário de equipamentos, e registrar a **alocação** de cada equipamento a um funcionário, indicando se ele fica na **empresa** ou em **casa**. Com isso, é possível consultar rapidamente o que cada pessoa possui e o estado de cada equipamento.
+
+## Principais funcionalidades
+
+- CRUD completo de **Empresa, Setor, Cargo, Funcionário e Equipamento**, com pesquisa em todas as telas.
+- **Alocação de equipamentos** (fluxo principal): escolhe-se o funcionário, marcam-se os equipamentos da empresa e os de casa (opcional) e salva-se tudo em uma única transação.
+- Regras da alocação:
+  - o notebook só pode ficar na lista da empresa, mesmo podendo ser levado para casa;
+  - um equipamento não pode estar na empresa e em casa ao mesmo tempo;
+  - só equipamentos "Disponíveis" podem ser alocados;
+  - ao salvar de novo, o vínculo é atualizado e os equipamentos desmarcados voltam a "Disponível";
+  - Devolver tudo - encerra o vínculo e mantém o histórico (data de devolução).
+- Tabela de funcionários com as colunas *funcionário*, *equipamentos presencial* e *equipamentos home office*; cada equipamento é um link que abre a página de detalhes (dados, status, responsável, local de uso e data de entrega).
+- Filtros avançados em equipamentos (texto, tipo e status) com badges coloridos de status.
+- Painel inicial (dashboard) com cards de totais calculados.
+- Validações de entrada (campos obrigatórios, e-mail, CNPJ, matrícula e patrimônio duplicados) e mensagens de sucesso, aviso, erro e confirmação.
+- Tema escuro próprio em CSS, com menu superior e menu lateral por grupo.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Uso |
+|---|---|
+| Java 19 | Linguagem |
+| JavaFX 21 (FXML, Scene Builder) | Interface gráfica |
+| Hibernate 6.4 / JPA (Jakarta Persistence) | Mapeamento objeto-relacional |
+| SQLite + hibrnate-community-dialects | Banco de dados e dialeto |
+| Maven | Gerenciamento de dependências e build |
+| CSS (JavaFX) | Identidade visual |
+| Git e GitHub | Controle de versão |
+
+## Estrutura do projeto
+
+src/main/java/ifrs/geovana/com/inventario/
+├── model/          Entidades JPA e enums
+├── repository/     GenericRepository e um repositório por entidade
+├── service/        AlocacaoService (regra de negócio e transação)
+├── controller/     Um controller por tela FXML
+├── persistencia/   JPAUtil (EntityManagerFactory)
+├── util/           Alertas, Validador, Navegador, TabelaUtil
+├── HelloApplication.java
+└── Launcher.java
+
+src/main/resources/
+├── META-INF/persistence.xml
+└── ifrs/geovana/com/inventario/
+    ├── view/       Arquivos .fxml
+    └── css/        estilo.css
+
+docs/
+├── diagrama-classes.png
+└── imagens/        Prints das telas
+
+## Como configurar e executar
+
+**Pré-requisitos:** JDK 19 ou superior e Maven (o projeto inclui o Maven Wrapper). Não é preciso instalar nenhum banco de dados.
+
+1. Clone o repositório:
+   
+   git clone https://github.com/devlagemann/Inventario.git
+   
+2. Abra a pasta no IntelliJ IDEA e aguarde o Maven baixar as dependências.
+3. Execute a classe **`Launcher`** (`ifrs.geovana.com.inventario.Launcher`).
+
+Também é possível rodar pelo terminal:
+
+./mvnw clean javafx:run
+
+
+> Execute sempre pela `Launcher`: ela inicia o JavaFX fora do sistema de módulos, o que é necessário para o Hibernate funcionar.
+
+## Banco de dados
+
+- Banco SQLite, em arquivo local `inventario.db`, criado automaticamente na pasta do projeto na primeira execução.
+- As tabelas são geradas pelo Hibernate (`hibernate.hbm2ddl.auto = update`).
+- O arquivo `.db` não é versionado (está no `.gitignore`), então o banco começa vazio. Para testar, cadastre nesta ordem: Empresa → Setor → Cargo → Funcionário → Equipamento → Alocação.
+- Todo o acesso é feito por JPA/Hibernate, sem JDBC direto. As operações usam transações com `rollback` em caso de falha.
+
+### Modelo de dados
+
+| Entidade | Relacionamentos |
+|---|---|
+| Empresa | 1:N com Setor |
+| Setor | N:1 Empresa; 1:N Funcionário |
+| Cargo | 1:N Funcionário |
+| Funcionário | N:1 Setor; N:1 Cargo; 1:N Alocação |
+| Equipamento | 1:N ItemAlocação |
+| Alocação | N:1 Funcionário; 1:N ItemAlocação (composição, `cascade`) |
+| ItemAlocação | N:1 Alocação; N:1 Equipamento; local de uso (Escritório ou Casa) |
+
+## Conceitos da disciplina aplicados
+
+- ObservableList e bindings: tabelas, ComboBox e ListView alimentados por listas observáveis; bindings para totais de registros, habilitar/desabilitar botões e contador de equipamentos selecionados; listeners para sincronizar formulário e tabela.
+- Lambdas e Streams: filtros e pesquisas com `FilteredList` e `Predicate`, verificação de duplicidade com `anyMatch`, agrupamento com `Collectors.toMap` e `toSet`, ordenação com `Comparator` e contagem por status no painel.
+- Tratamento de exceções: validação de entrada, captura de falhas de persistência, `rollback` automático e mensagens compreensíveis ao usuário.
+- Transação única: a alocação grava o vínculo, os itens e a mudança de status dos equipamentos na mesma transação (`AlocacaoService`).
+
+## Prints das telas
+
+| Painel inicial | Cadastro |
+| ![Painel inicial](docs/imagens/tela-inicial.png) | ![Cadastro](docs/imagens/cadastro.png) |
+
+| Listagem de equipamentos | Alocações |
+| ![Listagem](docs/imagens/listagem.png) | ![Alocações](docs/imagens/alocacao.png) |
+
+| Detalhe do equipamento |
+| ![Detalhe](docs/imagens/detalhe.png) |
+
+## Diagrama de classes
+
+docs/diagrama-classes.png
+
+## Vídeo de apresentação
+
+https://youtu.be/8U5QdRgeMRU

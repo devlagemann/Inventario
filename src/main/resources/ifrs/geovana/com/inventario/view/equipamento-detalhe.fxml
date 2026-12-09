@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ifrs.geovana.com.inventario.controller.EquipamentoDetalheController"
+      spacing="16" styleClass="tela">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <HBox><Button text="← Voltar para alocações" onAction="#voltar"/></HBox>
+    <Label fx:id="lblTitulo" styleClass="titulo"/>
+
+    <VBox styleClass="card" maxWidth="560">
+        <GridPane hgap="30" vgap="16">
+            <Label text="TIPO" styleClass="card-titulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="lblTipo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="MARCA" styleClass="card-titulo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="lblMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="MODELO" styleClass="card-titulo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblModelo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="PATRIMÔNIO" styleClass="card-titulo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="lblPatrimonio" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="STATUS" styleClass="card-titulo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="lblStatus" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="COM O FUNCIONÁRIO" styleClass="card-titulo" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="lblResponsavel" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <Label text="LOCAL DE USO" styleClass="card-titulo" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <Label fx:id="lblLocal" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+            <Label text="ENTREGUE EM" styleClass="card-titulo" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <Label fx:id="lblEntrega" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+</VBox>

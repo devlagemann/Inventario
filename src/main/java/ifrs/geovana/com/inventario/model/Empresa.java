@@ -17,9 +17,6 @@ public class Empresa {
     @Column(nullable = false, unique = true)
     private String cnpj;
 
-    @OneToMany(mappedBy = "empresa")
-    private List<Setor> setores = new ArrayList<>();
-
     public Empresa() {
     }
 
@@ -33,7 +30,6 @@ public class Empresa {
     public void setNome(String nome) { this.nome = nome; }
     public String getCnpj() { return cnpj; }
     public void setCnpj(String cnpj) { this.cnpj = cnpj; }
-    public List<Setor> getSetores() { return setores; }
 
     @Override
     public String toString() {

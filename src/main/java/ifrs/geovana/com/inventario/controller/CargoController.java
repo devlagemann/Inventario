@@ -3,6 +3,7 @@ package ifrs.geovana.com.inventario.controller;
 import ifrs.geovana.com.inventario.model.Cargo;
 import ifrs.geovana.com.inventario.repository.CargoRepository;
 import ifrs.geovana.com.inventario.util.Alertas;
+import ifrs.geovana.com.inventario.util.TabelaUtil;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -30,6 +31,8 @@ public class CargoController {
 
     @FXML
     public void initialize() {
+
+        TabelaUtil.estilizar(tabela);
         colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
         colDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ifrs.geovana.com.inventario.controller.FuncionarioController"
+      spacing="12" styleClass="tela">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Funcionários" styleClass="titulo"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="txtNome" promptText="Nome" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtEmail" promptText="E-mail" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtMatricula" promptText="Matrícula" prefWidth="130"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <ComboBox fx:id="cmbSetor" promptText="Setor" prefWidth="220"/>
+        <ComboBox fx:id="cmbCargo" promptText="Cargo" prefWidth="220"/>
+        <CheckBox fx:id="chkAtivo" text="Ativo" selected="true"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button text="Salvar" onAction="#salvar" styleClass="botao-primario"/>
+        <Button text="Novo" onAction="#limpar"/>
+        <Button fx:id="btnExcluir" text="Excluir" onAction="#excluir" styleClass="botao-perigo"/>
+    </HBox>
+
+    <TextField fx:id="txtBusca" promptText="Pesquisar por nome ou matrícula..."/>
+
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="200"/>
+            <TableColumn fx:id="colEmail" text="E-mail" prefWidth="200"/>
+            <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="100"/>
+            <TableColumn fx:id="colSetor" text="Setor" prefWidth="130"/>
+            <TableColumn fx:id="colCargo" text="Cargo" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblTotal"/>
+</VBox>

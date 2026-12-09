@@ -18,9 +18,6 @@ public class Setor {
     @JoinColumn(name = "empresa_id")
     private Empresa empresa;
 
-    @OneToMany(mappedBy = "setor")
-    private List<Funcionario> funcionarios = new ArrayList<>();
-
     public Setor() {
     }
 
@@ -34,7 +31,6 @@ public class Setor {
     public void setNome(String nome) { this.nome = nome; }
     public Empresa getEmpresa() { return empresa; }
     public void setEmpresa(Empresa empresa) { this.empresa = empresa; }
-    public List<Funcionario> getFuncionarios() { return funcionarios; }
 
     @Override
     public String toString() {

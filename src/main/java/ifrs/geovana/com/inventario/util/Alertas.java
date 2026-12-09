@@ -21,6 +21,7 @@ public class Alertas {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, mensagem, ButtonType.YES, ButtonType.NO);
         alert.setTitle("Confirmação");
         alert.setHeaderText(null);
+        aplicarTema(alert);
         return alert.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
     }
 
@@ -28,6 +29,12 @@ public class Alertas {
         Alert alert = new Alert(tipo, mensagem);
         alert.setTitle(titulo);
         alert.setHeaderText(null);
+        aplicarTema(alert);
         alert.showAndWait();
+    }
+
+    private static void aplicarTema(Alert alert) {
+        alert.getDialogPane().getStylesheets().add(
+                Alertas.class.getResource("/ifrs/geovana/com/inventario/css/estilo.css").toExternalForm());
     }
 }

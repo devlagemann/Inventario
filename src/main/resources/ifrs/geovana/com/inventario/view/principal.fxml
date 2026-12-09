@@ -5,14 +5,20 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ifrs.geovana.com.inventario.controller.PrincipalController"
-            prefWidth="1000" prefHeight="650">
+            prefWidth="1150" prefHeight="700">
+    <top>
+        <HBox styleClass="barra-topo" alignment="CENTER_LEFT">
+            <Label text="inventário·hub" styleClass="logo"/>
+            <HBox fx:id="menuTopo" alignment="CENTER_LEFT" spacing="2"/>
+        </HBox>
+    </top>
     <left>
-        <VBox spacing="8" styleClass="menu-lateral" prefWidth="180">
-            <Label text="Inventário" styleClass="titulo-menu"/>
-            <Button text="Cargos" onAction="#abrirCargos" maxWidth="Infinity" styleClass="botao-menu"/>
+        <VBox fx:id="menuLateral" styleClass="menu-lateral" prefWidth="220" visible="false" managed="false">
+            <Label fx:id="lblGrupo" styleClass="titulo-grupo"/>
+            <VBox fx:id="itensLateral" spacing="4"/>
         </VBox>
     </left>
     <center>
-        <StackPane fx:id="areaConteudo"/>
+        <StackPane fx:id="areaConteudo" styleClass="area-conteudo"/>
     </center>
 </BorderPane>
